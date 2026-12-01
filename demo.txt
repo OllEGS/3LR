@@ -1,0 +1,366 @@
+
+=== aging | fifo ===
+[000 мин] C1 → DSP | REQUEST | O1, адрес D
+[000 мин] DSP → K1 | ASSIGN | O1, v1
+[000 мин] K1 → W | PICKUP_W | O1, v1
+[000 мин] K1: W → H (4 мин)
+[000 мин] C2 → DSP | REQUEST | O2, адрес D
+[000 мин] DSP → K2 | ASSIGN | O2, v1
+[000 мин] K2 → W | PICKUP_W | O2, v1
+[000 мин] K2: W → H (4 мин)
+[001 мин] C3 → DSP | REQUEST | O3, адрес D
+[001 мин] DSP → K3 | ASSIGN | O3, v1
+[001 мин] K3 → W | PICKUP_W | O3, v1
+[001 мин] K3: W → H (4 мин)
+[004 мин] K1 → H | REQUEST_SLOT | O1, v1, адрес D, срок t=40, ячейка на 4 мин
+[004 мин] H → K1 | QUEUED | O1
+[004 мин] K2 → H | REQUEST_SLOT | O2, v1, адрес D, срок t=13, ячейка на 4 мин
+[004 мин] H → K2 | QUEUED | O2
+[004 мин] H: конфликт [O1 (ожидание 0, запас 27), O2 (ожидание 0, запас 0)] → O1, порядок поступления
+[004 мин] H → K1 | GRANT_SLOT | O1, v1, порядок поступления
+[004 мин] K1 → H | HANDOFF | O1, v1
+[004 мин] H → DSP | AT_HUB | O1, v1
+[004 мин] DSP → R1 | ASSIGN_RESERVE | O1, v2
+[004 мин] R1 → DSP | ACCEPT | O1, v2
+[005 мин] C4 → DSP | REQUEST | O4, адрес D
+[005 мин] DSP → K4 | ASSIGN | O4, v1
+[005 мин] K4 → W | PICKUP_W | O4, v1
+[005 мин] K4: W → H (4 мин)
+[005 мин] K3 → H | REQUEST_SLOT | O3, v1, адрес D, срок t=17, ячейка на 4 мин
+[005 мин] H → K3 | QUEUED | O3
+[008 мин] R1 → H | PICKUP_HUB | O1, v2
+[008 мин] H → DSP | PICKED_UP | O1, v2
+[008 мин] R1: H → D (5 мин)
+[008 мин] H: конфликт [O2 (ожидание 4, запас -4), O3 (ожидание 3, запас 0)] → O2, порядок поступления
+[008 мин] H → K2 | GRANT_SLOT | O2, v1, порядок поступления
+[008 мин] K2 → H | HANDOFF | O2, v1
+[008 мин] H → DSP | AT_HUB | O2, v1
+[008 мин] DSP → R2 | ASSIGN_RESERVE | O2, v2
+[008 мин] R2 → DSP | ACCEPT | O2, v2
+[009 мин] C5 → DSP | REQUEST | O5, адрес D
+[009 мин] DSP → K5 | ASSIGN | O5, v1
+[009 мин] K5 → W | PICKUP_W | O5, v1
+[009 мин] K5: W → H (4 мин)
+[009 мин] K4 → H | REQUEST_SLOT | O4, v1, адрес D, срок t=21, ячейка на 4 мин
+[009 мин] H → K4 | QUEUED | O4
+[012 мин] R2 → H | PICKUP_HUB | O2, v2
+[012 мин] H → DSP | PICKED_UP | O2, v2
+[012 мин] R2: H → D (5 мин)
+[012 мин] H: конфликт [O3 (ожидание 7, запас -4), O4 (ожидание 3, запас 0)] → O3, порядок поступления
+[012 мин] H → K3 | GRANT_SLOT | O3, v1, порядок поступления
+[012 мин] K3 → H | HANDOFF | O3, v1
+[012 мин] H → DSP | AT_HUB | O3, v1
+[012 мин] DSP → R3 | ASSIGN_RESERVE | O3, v2
+[012 мин] R3 → DSP | ACCEPT | O3, v2
+[013 мин] C6 → DSP | REQUEST | O6, адрес D
+[013 мин] DSP → K6 | ASSIGN | O6, v1
+[013 мин] K6 → W | PICKUP_W | O6, v1
+[013 мин] K6: W → H (4 мин)
+[013 мин] R1 → DSP | DELIVERED | O1, v2
+[013 мин] DSP → C1 | INFORM | O1, DELIVERED
+[013 мин] K5 → H | REQUEST_SLOT | O5, v1, адрес D, срок t=27, ячейка на 4 мин
+[013 мин] H → K5 | QUEUED | O5
+[016 мин] R3 → H | PICKUP_HUB | O3, v2
+[016 мин] H → DSP | PICKED_UP | O3, v2
+[016 мин] R3: H → D (5 мин)
+[016 мин] H: конфликт [O4 (ожидание 7, запас -4), O5 (ожидание 3, запас 2)] → O4, порядок поступления
+[016 мин] H → K4 | GRANT_SLOT | O4, v1, порядок поступления
+[016 мин] K4 → H | HANDOFF | O4, v1
+[016 мин] H → DSP | AT_HUB | O4, v1
+[016 мин] DSP → R4 | ASSIGN_RESERVE | O4, v2
+[016 мин] R4 → DSP | ACCEPT | O4, v2
+[017 мин] C7 → DSP | REQUEST | O7, адрес D
+[017 мин] DSP → K7 | ASSIGN | O7, v1
+[017 мин] K7 → W | PICKUP_W | O7, v1
+[017 мин] K7: W → H (4 мин)
+[017 мин] R2 → DSP | DELIVERED | O2, v2
+[017 мин] DSP → C2 | INFORM | O2, DELIVERED
+[017 мин] K6 → H | REQUEST_SLOT | O6, v1, адрес D, срок t=33, ячейка на 4 мин
+[017 мин] H → K6 | QUEUED | O6
+[020 мин] R4 → H | PICKUP_HUB | O4, v2
+[020 мин] H → DSP | PICKED_UP | O4, v2
+[020 мин] R4: H → D (5 мин)
+[020 мин] H: конфликт [O5 (ожидание 7, запас -2), O6 (ожидание 3, запас 4)] → O5, порядок поступления
+[020 мин] H → K5 | GRANT_SLOT | O5, v1, порядок поступления
+[020 мин] K5 → H | HANDOFF | O5, v1
+[020 мин] H → DSP | AT_HUB | O5, v1
+[020 мин] DSP → R5 | ASSIGN_RESERVE | O5, v2
+[020 мин] R5 → DSP | ACCEPT | O5, v2
+[021 мин] R3 → DSP | DELIVERED | O3, v2
+[021 мин] DSP → C3 | INFORM | O3, DELIVERED
+[021 мин] K7 → H | REQUEST_SLOT | O7, v1, адрес D, срок t=37, ячейка на 4 мин
+[021 мин] H → K7 | QUEUED | O7
+[024 мин] R5 → H | PICKUP_HUB | O5, v2
+[024 мин] H → DSP | PICKED_UP | O5, v2
+[024 мин] R5: H → D (5 мин)
+[024 мин] H: конфликт [O6 (ожидание 7, запас 0), O7 (ожидание 3, запас 4)] → O6, порядок поступления
+[024 мин] H → K6 | GRANT_SLOT | O6, v1, порядок поступления
+[024 мин] K6 → H | HANDOFF | O6, v1
+[024 мин] H → DSP | AT_HUB | O6, v1
+[024 мин] DSP → R6 | ASSIGN_RESERVE | O6, v2
+[024 мин] R6 → DSP | ACCEPT | O6, v2
+[025 мин] R4 → DSP | DELIVERED | O4, v2
+[025 мин] DSP → C4 | INFORM | O4, DELIVERED
+[028 мин] R6 → H | PICKUP_HUB | O6, v2
+[028 мин] H → DSP | PICKED_UP | O6, v2
+[028 мин] R6: H → D (5 мин)
+[028 мин] H → K7 | GRANT_SLOT | O7, v1, порядок поступления
+[028 мин] K7 → H | HANDOFF | O7, v1
+[028 мин] H → DSP | AT_HUB | O7, v1
+[028 мин] DSP → R7 | ASSIGN_RESERVE | O7, v2
+[028 мин] R7 → DSP | ACCEPT | O7, v2
+[029 мин] R5 → DSP | DELIVERED | O5, v2
+[029 мин] DSP → C5 | INFORM | O5, DELIVERED
+[032 мин] R7 → H | PICKUP_HUB | O7, v2
+[032 мин] H → DSP | PICKED_UP | O7, v2
+[032 мин] R7: H → D (5 мин)
+[033 мин] R6 → DSP | DELIVERED | O6, v2
+[033 мин] DSP → C6 | INFORM | O6, DELIVERED
+[037 мин] R7 → DSP | DELIVERED | O7, v2
+[037 мин] DSP → C7 | INFORM | O7, DELIVERED
+
+=== aging | deadline ===
+[000 мин] C1 → DSP | REQUEST | O1, адрес D
+[000 мин] DSP → K1 | ASSIGN | O1, v1
+[000 мин] K1 → W | PICKUP_W | O1, v1
+[000 мин] K1: W → H (4 мин)
+[000 мин] C2 → DSP | REQUEST | O2, адрес D
+[000 мин] DSP → K2 | ASSIGN | O2, v1
+[000 мин] K2 → W | PICKUP_W | O2, v1
+[000 мин] K2: W → H (4 мин)
+[001 мин] C3 → DSP | REQUEST | O3, адрес D
+[001 мин] DSP → K3 | ASSIGN | O3, v1
+[001 мин] K3 → W | PICKUP_W | O3, v1
+[001 мин] K3: W → H (4 мин)
+[004 мин] K1 → H | REQUEST_SLOT | O1, v1, адрес D, срок t=40, ячейка на 4 мин
+[004 мин] H → K1 | QUEUED | O1
+[004 мин] K2 → H | REQUEST_SLOT | O2, v1, адрес D, срок t=13, ячейка на 4 мин
+[004 мин] H → K2 | QUEUED | O2
+[004 мин] H: конфликт [O1 (ожидание 0, запас 27), O2 (ожидание 0, запас 0)] → O2, минимальный запас времени
+[004 мин] H → K2 | GRANT_SLOT | O2, v1, минимальный запас времени
+[004 мин] K2 → H | HANDOFF | O2, v1
+[004 мин] H → DSP | AT_HUB | O2, v1
+[004 мин] DSP → R2 | ASSIGN_RESERVE | O2, v2
+[004 мин] R2 → DSP | ACCEPT | O2, v2
+[005 мин] C4 → DSP | REQUEST | O4, адрес D
+[005 мин] DSP → K4 | ASSIGN | O4, v1
+[005 мин] K4 → W | PICKUP_W | O4, v1
+[005 мин] K4: W → H (4 мин)
+[005 мин] K3 → H | REQUEST_SLOT | O3, v1, адрес D, срок t=17, ячейка на 4 мин
+[005 мин] H → K3 | QUEUED | O3
+[008 мин] R2 → H | PICKUP_HUB | O2, v2
+[008 мин] H → DSP | PICKED_UP | O2, v2
+[008 мин] R2: H → D (5 мин)
+[008 мин] H: конфликт [O1 (ожидание 4, запас 23), O3 (ожидание 3, запас 0)] → O3, минимальный запас времени
+[008 мин] H → K3 | GRANT_SLOT | O3, v1, минимальный запас времени
+[008 мин] K3 → H | HANDOFF | O3, v1
+[008 мин] H → DSP | AT_HUB | O3, v1
+[008 мин] DSP → R3 | ASSIGN_RESERVE | O3, v2
+[008 мин] R3 → DSP | ACCEPT | O3, v2
+[009 мин] C5 → DSP | REQUEST | O5, адрес D
+[009 мин] DSP → K5 | ASSIGN | O5, v1
+[009 мин] K5 → W | PICKUP_W | O5, v1
+[009 мин] K5: W → H (4 мин)
+[009 мин] K4 → H | REQUEST_SLOT | O4, v1, адрес D, срок t=21, ячейка на 4 мин
+[009 мин] H → K4 | QUEUED | O4
+[012 мин] R3 → H | PICKUP_HUB | O3, v2
+[012 мин] H → DSP | PICKED_UP | O3, v2
+[012 мин] R3: H → D (5 мин)
+[012 мин] H: конфликт [O1 (ожидание 8, запас 19), O4 (ожидание 3, запас 0)] → O4, минимальный запас времени
+[012 мин] H → K4 | GRANT_SLOT | O4, v1, минимальный запас времени
+[012 мин] K4 → H | HANDOFF | O4, v1
+[012 мин] H → DSP | AT_HUB | O4, v1
+[012 мин] DSP → R4 | ASSIGN_RESERVE | O4, v2
+[012 мин] R4 → DSP | ACCEPT | O4, v2
+[013 мин] C6 → DSP | REQUEST | O6, адрес D
+[013 мин] DSP → K6 | ASSIGN | O6, v1
+[013 мин] K6 → W | PICKUP_W | O6, v1
+[013 мин] K6: W → H (4 мин)
+[013 мин] R2 → DSP | DELIVERED | O2, v2
+[013 мин] DSP → C2 | INFORM | O2, DELIVERED
+[013 мин] K5 → H | REQUEST_SLOT | O5, v1, адрес D, срок t=27, ячейка на 4 мин
+[013 мин] H → K5 | QUEUED | O5
+[016 мин] R4 → H | PICKUP_HUB | O4, v2
+[016 мин] H → DSP | PICKED_UP | O4, v2
+[016 мин] R4: H → D (5 мин)
+[016 мин] H: конфликт [O1 (ожидание 12, запас 15), O5 (ожидание 3, запас 2)] → O5, минимальный запас времени
+[016 мин] H → K5 | GRANT_SLOT | O5, v1, минимальный запас времени
+[016 мин] K5 → H | HANDOFF | O5, v1
+[016 мин] H → DSP | AT_HUB | O5, v1
+[016 мин] DSP → R5 | ASSIGN_RESERVE | O5, v2
+[016 мин] R5 → DSP | ACCEPT | O5, v2
+[017 мин] C7 → DSP | REQUEST | O7, адрес D
+[017 мин] DSP → K7 | ASSIGN | O7, v1
+[017 мин] K7 → W | PICKUP_W | O7, v1
+[017 мин] K7: W → H (4 мин)
+[017 мин] R3 → DSP | DELIVERED | O3, v2
+[017 мин] DSP → C3 | INFORM | O3, DELIVERED
+[017 мин] K6 → H | REQUEST_SLOT | O6, v1, адрес D, срок t=33, ячейка на 4 мин
+[017 мин] H → K6 | QUEUED | O6
+[020 мин] R5 → H | PICKUP_HUB | O5, v2
+[020 мин] H → DSP | PICKED_UP | O5, v2
+[020 мин] R5: H → D (5 мин)
+[020 мин] H: конфликт [O1 (ожидание 16, запас 11), O6 (ожидание 3, запас 4)] → O6, минимальный запас времени
+[020 мин] H → K6 | GRANT_SLOT | O6, v1, минимальный запас времени
+[020 мин] K6 → H | HANDOFF | O6, v1
+[020 мин] H → DSP | AT_HUB | O6, v1
+[020 мин] DSP → R6 | ASSIGN_RESERVE | O6, v2
+[020 мин] R6 → DSP | ACCEPT | O6, v2
+[021 мин] R4 → DSP | DELIVERED | O4, v2
+[021 мин] DSP → C4 | INFORM | O4, DELIVERED
+[021 мин] K7 → H | REQUEST_SLOT | O7, v1, адрес D, срок t=37, ячейка на 4 мин
+[021 мин] H → K7 | QUEUED | O7
+[024 мин] R6 → H | PICKUP_HUB | O6, v2
+[024 мин] H → DSP | PICKED_UP | O6, v2
+[024 мин] R6: H → D (5 мин)
+[024 мин] H: конфликт [O1 (ожидание 20, запас 7), O7 (ожидание 3, запас 4)] → O7, минимальный запас времени
+[024 мин] H → K7 | GRANT_SLOT | O7, v1, минимальный запас времени
+[024 мин] K7 → H | HANDOFF | O7, v1
+[024 мин] H → DSP | AT_HUB | O7, v1
+[024 мин] DSP → R7 | ASSIGN_RESERVE | O7, v2
+[024 мин] R7 → DSP | ACCEPT | O7, v2
+[025 мин] R5 → DSP | DELIVERED | O5, v2
+[025 мин] DSP → C5 | INFORM | O5, DELIVERED
+[028 мин] R7 → H | PICKUP_HUB | O7, v2
+[028 мин] H → DSP | PICKED_UP | O7, v2
+[028 мин] R7: H → D (5 мин)
+[028 мин] H → K1 | GRANT_SLOT | O1, v1, минимальный запас времени
+[028 мин] K1 → H | HANDOFF | O1, v1
+[028 мин] H → DSP | AT_HUB | O1, v1
+[028 мин] DSP → R1 | ASSIGN_RESERVE | O1, v2
+[028 мин] R1 → DSP | ACCEPT | O1, v2
+[029 мин] R6 → DSP | DELIVERED | O6, v2
+[029 мин] DSP → C6 | INFORM | O6, DELIVERED
+[032 мин] R1 → H | PICKUP_HUB | O1, v2
+[032 мин] H → DSP | PICKED_UP | O1, v2
+[032 мин] R1: H → D (5 мин)
+[033 мин] R7 → DSP | DELIVERED | O7, v2
+[033 мин] DSP → C7 | INFORM | O7, DELIVERED
+[037 мин] R1 → DSP | DELIVERED | O1, v2
+[037 мин] DSP → C1 | INFORM | O1, DELIVERED
+
+=== aging | arbitration | порог=8 мин ===
+[000 мин] C1 → DSP | REQUEST | O1, адрес D
+[000 мин] DSP → K1 | ASSIGN | O1, v1
+[000 мин] K1 → W | PICKUP_W | O1, v1
+[000 мин] K1: W → H (4 мин)
+[000 мин] C2 → DSP | REQUEST | O2, адрес D
+[000 мин] DSP → K2 | ASSIGN | O2, v1
+[000 мин] K2 → W | PICKUP_W | O2, v1
+[000 мин] K2: W → H (4 мин)
+[001 мин] C3 → DSP | REQUEST | O3, адрес D
+[001 мин] DSP → K3 | ASSIGN | O3, v1
+[001 мин] K3 → W | PICKUP_W | O3, v1
+[001 мин] K3: W → H (4 мин)
+[004 мин] K1 → H | REQUEST_SLOT | O1, v1, адрес D, срок t=40, ячейка на 4 мин
+[004 мин] H → K1 | QUEUED | O1
+[004 мин] K2 → H | REQUEST_SLOT | O2, v1, адрес D, срок t=13, ячейка на 4 мин
+[004 мин] H → K2 | QUEUED | O2
+[004 мин] H: конфликт [O1 (ожидание 0, запас 27), O2 (ожидание 0, запас 0)] → O2, минимальный запас времени
+[004 мин] H → K2 | GRANT_SLOT | O2, v1, минимальный запас времени
+[004 мин] K2 → H | HANDOFF | O2, v1
+[004 мин] H → DSP | AT_HUB | O2, v1
+[004 мин] DSP → R2 | ASSIGN_RESERVE | O2, v2
+[004 мин] R2 → DSP | ACCEPT | O2, v2
+[005 мин] C4 → DSP | REQUEST | O4, адрес D
+[005 мин] DSP → K4 | ASSIGN | O4, v1
+[005 мин] K4 → W | PICKUP_W | O4, v1
+[005 мин] K4: W → H (4 мин)
+[005 мин] K3 → H | REQUEST_SLOT | O3, v1, адрес D, срок t=17, ячейка на 4 мин
+[005 мин] H → K3 | QUEUED | O3
+[008 мин] R2 → H | PICKUP_HUB | O2, v2
+[008 мин] H → DSP | PICKED_UP | O2, v2
+[008 мин] R2: H → D (5 мин)
+[008 мин] H: конфликт [O1 (ожидание 4, запас 23), O3 (ожидание 3, запас 0)] → O3, минимальный запас времени
+[008 мин] H → K3 | GRANT_SLOT | O3, v1, минимальный запас времени
+[008 мин] K3 → H | HANDOFF | O3, v1
+[008 мин] H → DSP | AT_HUB | O3, v1
+[008 мин] DSP → R3 | ASSIGN_RESERVE | O3, v2
+[008 мин] R3 → DSP | ACCEPT | O3, v2
+[009 мин] C5 → DSP | REQUEST | O5, адрес D
+[009 мин] DSP → K5 | ASSIGN | O5, v1
+[009 мин] K5 → W | PICKUP_W | O5, v1
+[009 мин] K5: W → H (4 мин)
+[009 мин] K4 → H | REQUEST_SLOT | O4, v1, адрес D, срок t=21, ячейка на 4 мин
+[009 мин] H → K4 | QUEUED | O4
+[012 мин] R3 → H | PICKUP_HUB | O3, v2
+[012 мин] H → DSP | PICKED_UP | O3, v2
+[012 мин] R3: H → D (5 мин)
+[012 мин] H: конфликт [O1 (ожидание 8, запас 19), O4 (ожидание 3, запас 0)] → O1, защита от долгого ожидания
+[012 мин] H → K1 | GRANT_SLOT | O1, v1, защита от долгого ожидания
+[012 мин] K1 → H | HANDOFF | O1, v1
+[012 мин] H → DSP | AT_HUB | O1, v1
+[012 мин] DSP → R1 | ASSIGN_RESERVE | O1, v2
+[012 мин] R1 → DSP | ACCEPT | O1, v2
+[013 мин] C6 → DSP | REQUEST | O6, адрес D
+[013 мин] DSP → K6 | ASSIGN | O6, v1
+[013 мин] K6 → W | PICKUP_W | O6, v1
+[013 мин] K6: W → H (4 мин)
+[013 мин] R2 → DSP | DELIVERED | O2, v2
+[013 мин] DSP → C2 | INFORM | O2, DELIVERED
+[013 мин] K5 → H | REQUEST_SLOT | O5, v1, адрес D, срок t=27, ячейка на 4 мин
+[013 мин] H → K5 | QUEUED | O5
+[016 мин] R1 → H | PICKUP_HUB | O1, v2
+[016 мин] H → DSP | PICKED_UP | O1, v2
+[016 мин] R1: H → D (5 мин)
+[016 мин] H: конфликт [O4 (ожидание 7, запас -4), O5 (ожидание 3, запас 2)] → O4, минимальный запас времени
+[016 мин] H → K4 | GRANT_SLOT | O4, v1, минимальный запас времени
+[016 мин] K4 → H | HANDOFF | O4, v1
+[016 мин] H → DSP | AT_HUB | O4, v1
+[016 мин] DSP → R4 | ASSIGN_RESERVE | O4, v2
+[016 мин] R4 → DSP | ACCEPT | O4, v2
+[017 мин] C7 → DSP | REQUEST | O7, адрес D
+[017 мин] DSP → K7 | ASSIGN | O7, v1
+[017 мин] K7 → W | PICKUP_W | O7, v1
+[017 мин] K7: W → H (4 мин)
+[017 мин] R3 → DSP | DELIVERED | O3, v2
+[017 мин] DSP → C3 | INFORM | O3, DELIVERED
+[017 мин] K6 → H | REQUEST_SLOT | O6, v1, адрес D, срок t=33, ячейка на 4 мин
+[017 мин] H → K6 | QUEUED | O6
+[020 мин] R4 → H | PICKUP_HUB | O4, v2
+[020 мин] H → DSP | PICKED_UP | O4, v2
+[020 мин] R4: H → D (5 мин)
+[020 мин] H: конфликт [O5 (ожидание 7, запас -2), O6 (ожидание 3, запас 4)] → O5, минимальный запас времени
+[020 мин] H → K5 | GRANT_SLOT | O5, v1, минимальный запас времени
+[020 мин] K5 → H | HANDOFF | O5, v1
+[020 мин] H → DSP | AT_HUB | O5, v1
+[020 мин] DSP → R5 | ASSIGN_RESERVE | O5, v2
+[020 мин] R5 → DSP | ACCEPT | O5, v2
+[021 мин] R1 → DSP | DELIVERED | O1, v2
+[021 мин] DSP → C1 | INFORM | O1, DELIVERED
+[021 мин] K7 → H | REQUEST_SLOT | O7, v1, адрес D, срок t=37, ячейка на 4 мин
+[021 мин] H → K7 | QUEUED | O7
+[024 мин] R5 → H | PICKUP_HUB | O5, v2
+[024 мин] H → DSP | PICKED_UP | O5, v2
+[024 мин] R5: H → D (5 мин)
+[024 мин] H: конфликт [O6 (ожидание 7, запас 0), O7 (ожидание 3, запас 4)] → O6, минимальный запас времени
+[024 мин] H → K6 | GRANT_SLOT | O6, v1, минимальный запас времени
+[024 мин] K6 → H | HANDOFF | O6, v1
+[024 мин] H → DSP | AT_HUB | O6, v1
+[024 мин] DSP → R6 | ASSIGN_RESERVE | O6, v2
+[024 мин] R6 → DSP | ACCEPT | O6, v2
+[025 мин] R4 → DSP | DELIVERED | O4, v2
+[025 мин] DSP → C4 | INFORM | O4, DELIVERED
+[028 мин] R6 → H | PICKUP_HUB | O6, v2
+[028 мин] H → DSP | PICKED_UP | O6, v2
+[028 мин] R6: H → D (5 мин)
+[028 мин] H → K7 | GRANT_SLOT | O7, v1, минимальный запас времени
+[028 мин] K7 → H | HANDOFF | O7, v1
+[028 мин] H → DSP | AT_HUB | O7, v1
+[028 мин] DSP → R7 | ASSIGN_RESERVE | O7, v2
+[028 мин] R7 → DSP | ACCEPT | O7, v2
+[029 мин] R5 → DSP | DELIVERED | O5, v2
+[029 мин] DSP → C5 | INFORM | O5, DELIVERED
+[032 мин] R7 → H | PICKUP_HUB | O7, v2
+[032 мин] H → DSP | PICKED_UP | O7, v2
+[032 мин] R7: H → D (5 мин)
+[033 мин] R6 → DSP | DELIVERED | O6, v2
+[033 мин] DSP → C6 | INFORM | O6, DELIVERED
+[037 мин] R7 → DSP | DELIVERED | O7, v2
+[037 мин] DSP → C7 | INFORM | O7, DELIVERED
+
+Сценарий      Режим         В срок  Опозд.  Tср     Ож.ср   Ож.макс   J      Обгоны  Пик  Пересеч.
+aging         fifo          3/7     14      18.57   5.57    7        0.426  0       1    0
+aging         deadline      7/7     0       18.57   5.57    24       0.570  6       1    0
+aging         arbitration   5/7     6       18.57   5.57    8        0.435  2       1    0
+Время в модельных минутах. Опозд. — сумма опозданий, Tср — среднее время доставки, Ож. — ожидание ячейки, J — индекс справедливости Джейна.
